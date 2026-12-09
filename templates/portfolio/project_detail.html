@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block meta_description %}{% if project.summary %}{{ project.summary }}{% else %}{{ project.title }} — AI course project by {{ profile.name }}.{% endif %}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <a href="{% url 'portfolio:project_list' %}" class="back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to projects</a>
+    <div class="d-flex flex-wrap gap-2 mt-3 mb-2">
+      <span class="badge category-badge">{{ project.get_category_display }}</span>
+      {% if project.is_pending %}<span class="badge pending-badge">Write-up pending</span>{% endif %}
+    </div>
+    {# 1. Project Title #}
+    <h1 class="page-title">{{ project.title }}</h1>
+    {# 2. One-Sentence Summary #}
+    {% if project.summary %}
+      <p class="lead project-summary">{{ project.summary }}</p>
+    {% else %}
+      {% include "portfolio/includes/pending.html" with message="One-sentence summary pending." %}
+    {% endif %}
+  </div>
+</header>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        {# 9. Screenshot or Visual #}
+        <figure class="mb-5">
+          {% include "portfolio/includes/project_visual.html" with project=project extra_class="project-visual--detail" %}
+          {% if project.has_visual %}<figcaption class="small text-muted-ink mt-2">{{ project.alt_text }}</figcaption>{% endif %}
+        </figure>
+
+        {# 3. Business Problem #}
+        <section class="detail-block" aria-labelledby="h-problem">
+          <h2 id="h-problem" class="detail-heading"><i class="bi bi-briefcase" aria-hidden="true"></i> Business Problem</h2>
+          {% if project.business_problem %}{{ project.business_problem|linebreaks }}{% else %}{% include "portfolio/includes/pending.html" %}{% endif %}
+          {% if project.description %}{{ project.description|linebreaks }}{% endif %}
+        </section>
+
+        {# 5. Key Features #}
+        <section class="detail-block" aria-labelledby="h-features">
+          <h2 id="h-features" class="detail-heading"><i class="bi bi-stars" aria-hidden="true"></i> Key Features</h2>
+          {% if project.features_list %}
+            <ul class="check-list list-unstyled">{% for feature in project.features_list %}<li>{{ feature }}</li>{% endfor %}</ul>
+          {% else %}{% include "portfolio/includes/pending.html" %}{% endif %}
+        </section>
+
+        {# 6. Your Role / Contribution #}
+        <section class="detail-block" aria-labelledby="h-role">
+          <h2 id="h-role" class="detail-heading"><i class="bi bi-person-check" aria-hidden="true"></i> My Role / Contribution</h2>
+          {% if project.contribution %}{{ project.contribution|linebreaks }}{% else %}{% include "portfolio/includes/pending.html" %}{% endif %}
+        </section>
+
+        {# 7. Biggest Challenge #}
+        <section class="detail-block" aria-labelledby="h-challenge">
+          <h2 id="h-challenge" class="detail-heading"><i class="bi bi-lightning" aria-hidden="true"></i> Biggest Challenge</h2>
+          {% if project.challenges %}{{ project.challenges|linebreaks }}{% else %}{% include "portfolio/includes/pending.html" %}{% endif %}
+        </section>
+
+        {# 8. What You Learned #}
+        <section class="detail-block" aria-labelledby="h-learned">
+          <h2 id="h-learned" class="detail-heading"><i class="bi bi-lightbulb" aria-hidden="true"></i> What I Learned</h2>
+          {% if project.lessons_learned %}{{ project.lessons_learned|linebreaks }}{% else %}{% include "portfolio/includes/pending.html" %}{% endif %}
+        </section>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="card info-card sticky-lg-top detail-aside">
+          <div class="card-body">
+            {# 4. Tools Used #}
+            <h2 class="h6 card-heading"><i class="bi bi-tools" aria-hidden="true"></i> Tools Used</h2>
+            {% if project.tools_list %}
+              <ul class="tool-list list-unstyled mb-4">{% for tool in project.tools_list %}<li>{{ tool }}</li>{% endfor %}</ul>
+            {% else %}{% include "portfolio/includes/pending.html" with message="Tools list pending." %}{% endif %}
+
+            {# 10. GitHub or Demo Link #}
+            <h2 class="h6 card-heading"><i class="bi bi-link-45deg" aria-hidden="true"></i> Links</h2>
+            {% if project.github_url or project.demo_url %}
+              <div class="d-grid gap-2">
+                {% if project.github_url %}<a href="{{ project.github_url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> View on GitHub<span class="visually-hidden"> (opens in new tab)</span></a>{% endif %}
+                {% if project.demo_url %}<a href="{{ project.demo_url }}" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Live demo<span class="visually-hidden"> (opens in new tab)</span></a>{% endif %}
+              </div>
+            {% else %}
+              <p class="small text-muted-ink mb-0">GitHub or demo link not available yet.</p>
+            {% endif %}
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="project-pager" aria-label="More projects">
+      {% if prev_project %}<a href="{% url 'portfolio:project_detail' prev_project.0 %}" class="pager-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> <span><small>Previous</small>{{ prev_project.1 }}</span></a>{% else %}<span></span>{% endif %}
+      {% if next_project %}<a href="{% url 'portfolio:project_detail' next_project.0 %}" class="pager-link text-end"><span><small>Next</small>{{ next_project.1 }}</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>{% endif %}
+    </nav>
+  </div>
+</section>
+{% endblock %}

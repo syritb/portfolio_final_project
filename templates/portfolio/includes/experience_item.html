@@ -1,0 +1,15 @@
+<li class="timeline-item">
+  <div class="d-flex flex-wrap justify-content-between gap-2">
+    <h3 class="h6 mb-0">{{ item.role }}</h3>
+    {% if item.dates %}<span class="timeline-date">{{ item.dates }}</span>{% endif %}
+  </div>
+  <p class="timeline-org mb-1">
+    {{ item.organization }}{% if item.location %} · {{ item.location }}{% endif %}
+    {% if item.is_international %}<span class="badge intl-badge ms-1"><i class="bi bi-globe2" aria-hidden="true"></i> International</span>{% endif %}
+  </p>
+  {% if item.highlights_list %}
+    <ul class="timeline-points">
+      {% for point in item.highlights_list %}<li>{{ point }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+</li>

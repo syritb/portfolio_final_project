@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Skills{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <p class="eyebrow">Skills</p>
+    <h1 class="page-title">What I bring to the table</h1>
+    <p class="lead text-muted-ink col-lg-8">Skills from my internships, coursework and research, grouped by area.</p>
+  </div>
+</header>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="row g-4">
+      {% for group in skill_groups %}
+        <div class="col-md-6 col-lg-4">
+          <section class="card skill-card h-100" aria-labelledby="skills-{{ group.key }}">
+            <div class="card-body">
+              <h2 id="skills-{{ group.key }}" class="h5 card-heading">{{ group.label }}</h2>
+              {% if group.key == "ai" %}<p class="small text-muted-ink">Course and project exposure.</p>{% endif %}
+              <ul class="skill-list list-unstyled mb-0">
+                {% for skill in group.skills %}
+                  <li>{{ skill.name }}{% if skill.note and group.key != "ai" %} <span class="skill-note">({{ skill.note }})</span>{% endif %}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </section>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

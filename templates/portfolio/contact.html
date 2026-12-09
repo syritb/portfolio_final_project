@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <h1 class="page-title">Let's connect</h1>
+    <p class="lead text-muted-ink col-lg-8">I'm open to roles in finance, consulting and business technology. The best way to reach me is by email or LinkedIn.</p>
+  </div>
+</header>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <a href="mailto:{{ profile.email }}" class="card contact-card h-100">
+          <div class="card-body">
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+            <h2 class="h5 mt-3">Email</h2>
+            <p class="mb-0">{{ profile.email }}</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="{{ profile.linkedin }}" class="card contact-card h-100" target="_blank" rel="noopener noreferrer">
+          <div class="card-body">
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+            <h2 class="h5 mt-3">LinkedIn</h2>
+            <p class="mb-0">linkedin.com/in/syrit-bansi<span class="visually-hidden"> (opens in new tab)</span></p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="{{ profile.github }}" class="card contact-card h-100" target="_blank" rel="noopener noreferrer">
+          <div class="card-body">
+            <i class="bi bi-github" aria-hidden="true"></i>
+            <h2 class="h5 mt-3">GitHub</h2>
+            <p class="mb-0">github.com/syritb<span class="visually-hidden"> (opens in new tab)</span></p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

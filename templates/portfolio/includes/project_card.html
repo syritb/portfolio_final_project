@@ -1,0 +1,22 @@
+<article class="card project-card h-100">
+  <a href="{{ project.get_absolute_url }}" class="project-card__media" tabindex="-1" aria-hidden="true">
+    {% include "portfolio/includes/project_visual.html" with project=project %}
+  </a>
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+      <span class="badge category-badge">{{ project.get_category_display }}</span>
+      {% if project.is_pending %}<span class="badge pending-badge">Write-up pending</span>{% endif %}
+    </div>
+    <h3 class="h5 card-title">
+      <a href="{{ project.get_absolute_url }}" class="stretched-link">{{ project.title }}</a>
+    </h3>
+    <p class="card-text text-muted-ink flex-grow-1">
+      {% if project.summary %}{{ project.summary }}{% else %}Project summary coming soon.{% endif %}
+    </p>
+    {% if project.tools_list %}
+      <ul class="tool-list list-unstyled mb-0" aria-label="Tools used">
+        {% for tool in project.tools_list %}<li>{{ tool }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</article>

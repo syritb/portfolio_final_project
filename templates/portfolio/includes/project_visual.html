@@ -1,0 +1,10 @@
+{% load static %}{% if project.static_image %}
+<img src="{% static project.static_image %}" alt="{{ project.alt_text }}" class="project-visual {{ extra_class }}" loading="lazy">
+{% elif project.image %}
+<img src="{{ project.image.url }}" alt="{{ project.alt_text }}" class="project-visual {{ extra_class }}" loading="lazy">
+{% else %}
+<div class="project-visual project-visual--placeholder {{ extra_class }}" role="img" aria-label="Screenshot pending for {{ project.title }}">
+  <i class="bi {{ project.category_icon }}" aria-hidden="true"></i>
+  <span>Screenshot coming soon</span>
+</div>
+{% endif %}

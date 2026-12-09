@@ -1,0 +1,37 @@
+{# Text (HTML) version of the resume, used when no PDF is configured. #}
+<div class="card resume-sheet">
+  <div class="card-body">
+    <p class="resume-contact">
+      <a href="mailto:{{ profile.email }}">{{ profile.email }}</a> ·
+      <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+      <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
+
+    <h2 class="resume-heading">Education</h2>
+    <div class="resume-entry">
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <strong>{{ education.school }}</strong><span class="timeline-date">{{ education.graduation }}</span>
+      </div>
+      <p class="mb-1">{{ education.majors }} · GPA {{ education.gpa }}</p>
+      <p class="mb-1 small">{{ education.honors|join:" · " }}</p>
+      <p class="mb-0 small">Study abroad: {{ education.study_abroad.program }}, {{ education.study_abroad.term }}</p>
+    </div>
+
+    <h2 class="resume-heading">Experience</h2>
+    <ol class="timeline list-unstyled">{% for item in work %}{% include "portfolio/includes/experience_item.html" %}{% endfor %}</ol>
+
+    <h2 class="resume-heading">Research</h2>
+    <ol class="timeline list-unstyled">{% for item in research %}{% include "portfolio/includes/experience_item.html" %}{% endfor %}</ol>
+
+    <h2 class="resume-heading">Leadership</h2>
+    <ol class="timeline list-unstyled">{% for item in leadership %}{% include "portfolio/includes/experience_item.html" %}{% endfor %}</ol>
+
+    <h2 class="resume-heading">Skills, Certifications & Languages</h2>
+    <dl class="row resume-skills mb-0">
+      {% for group in skill_groups %}
+        <dt class="col-sm-3">{{ group.label }}</dt>
+        <dd class="col-sm-9">{% for skill in group.skills %}{{ skill.name }}{% if skill.note and group.key == "language" %} ({{ skill.note }}){% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
+      {% endfor %}
+    </dl>
+  </div>
+</div>

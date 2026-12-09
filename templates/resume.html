@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Resume{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <p class="eyebrow">Resume</p>
+        <h1 class="page-title mb-0">{{ profile.name }}</h1>
+        <p class="text-muted-ink mb-0">{{ profile.title }}</p>
+      </div>
+      {% if profile.resume_pdf %}
+        <div class="d-flex flex-wrap gap-2 d-print-none">
+          <a href="{% static profile.resume_pdf %}" class="btn btn-primary" download><i class="bi bi-download" aria-hidden="true"></i> Download PDF</a>
+          <a href="{% static profile.resume_pdf %}" class="btn btn-outline-primary" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open in new tab<span class="visually-hidden"> (opens in new tab)</span></a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<section class="section pt-0">
+  <div class="container">
+    {% if profile.resume_pdf %}
+      {# The actual PDF resume, shown exactly as formatted. #}
+      <div class="resume-pdf card d-none d-md-block">
+        <iframe src="{% static profile.resume_pdf %}#view=FitH" title="{{ profile.name }} resume (PDF)" loading="lazy"></iframe>
+      </div>
+      {# Phones often can't display an embedded PDF, so offer a clear button instead. #}
+      <div class="card resume-pdf-mobile d-md-none">
+        <div class="card-body text-center">
+          <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+          <p class="mt-2 mb-3">View my resume as a PDF.</p>
+          <a href="{% static profile.resume_pdf %}" class="btn btn-primary" target="_blank" rel="noopener">Open resume PDF</a>
+        </div>
+      </div>
+    {% else %}
+      {% include "portfolio/includes/resume_html.html" %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

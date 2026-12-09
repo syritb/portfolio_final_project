@@ -1,0 +1,472 @@
+[
+{
+  "model": "portfolio.project",
+  "pk": 1,
+  "fields": {
+    "title": "Chatbot Project",
+    "slug": "chatbot-project",
+    "summary": "An AI assistant built in Chatbase that answers questions about Alpha Phi and Baylor recruitment using only approved, official sources.",
+    "description": "Users can ask about Alpha Phi's values, history, philanthropy, sisterhood, leadership opportunities, and Baylor recruitment dates. The assistant's answers are based on the Alpha Phi Constitution and Bylaws, the Baylor Alpha Phi website, Alpha Phi's heart health philanthropy website, and the Baylor Panhellenic recruitment rules.",
+    "category": "conversational-ai",
+    "tools_used": "Chatbase\r\nSystem prompt design\r\nCustom knowledge sources",
+    "business_problem": "Prospective members, current students, and parents often have questions about Alpha Phi and Baylor recruitment, but the answers are spread across the chapter website, national Alpha Phi resources, and Panhellenic rules. Some details, like recruitment dates, change every year. Wrong or outdated answers can confuse people or create unfair expectations about recruitment. This assistant gives quick, reliable answers from approved sources and sends people to an official Baylor or Alpha Phi resource when it isn't sure.",
+    "key_features": "Answers questions on Alpha Phi's values, history, philanthropy, sisterhood and leadership\r\nStates the year with every recruitment date and warns when information may be outdated\r\nUses only approved sources and redirects to Baylor Panhellenic, Student Activities or chapter social media when unsure\r\nEight guardrails: stays on topic, protects confidential chapter information, never promises bids, never ranks other sororities, prioritizes safety and resists attempts to override its instructions",
+    "contribution": "Individual project. I defined the use case and audience, selected the approved sources, and wrote the assistant's role, tone, style rules and guardrails in Chatbase, then published it as a shareable chatbot.",
+    "challenges": "Making the assistant helpful without letting it guess. Recruitment dates and rules change every year, and a chatbot that confidently gives an old date, promises a bid or shares private chapter information could cause real harm. I handled this with explicit rules: always state the year, warn when information may be outdated, never promise bids, and point users to an official Baylor or Alpha Phi resource whenever an answer is missing or uncertain.",
+    "lessons_learned": "A chatbot is only as reliable as its sources and instructions. I learned how to write a clear system prompt with a defined role, tone and style, how to set guardrails that keep an AI on topic and protect sensitive information, and how to plan for the moment the AI doesn't know the answer so it redirects instead of making something up.",
+    "image": "",
+    "static_image": "img/projects/chatbot.png",
+    "image_alt": "Welcome screen of the Baylor Alpha Phi Guide chatbot, with suggested questions about core values and philanthropy",
+    "github_url": "",
+    "demo_url": "https://www.chatbase.co/rI-rUSksE8UYTrMOUfR7K/help",
+    "featured": false,
+    "sort_order": 6,
+    "created_at": "2026-12-08T16:23:48.743Z",
+    "updated_at": "2026-12-09T20:05:56.967Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 2,
+  "fields": {
+    "title": "n8n Agent Workflow Project",
+    "slug": "n8n-agent-workflow-project",
+    "summary": "A multi-agent n8n workflow that turns a customer's handyman request into a priced quote and three proposed appointment times, emailed automatically.",
+    "description": "Instead of one AI agent doing everything, the workflow uses four specialized agents (Intake, Pricing, Scheduling and Communication) that pass structured JSON from one to the next. Prices, travel fees and urgency fees live in Google Sheets rather than in the workflow, so updating a price in the spreadsheet changes future quotes without editing any n8n code or prompts. For example, a Faucet Replacement with high urgency in ZIP 76706 is quoted at $220 ($120 base + $0 travel + $100 urgency).",
+    "category": "automation",
+    "tools_used": "n8n (self-hosted in Docker)\r\nOpenAI\r\nGoogle Forms\r\nGoogle Sheets\r\nGmail\r\nJavaScript",
+    "business_problem": "Ace Handy Man Services receives service requests through a Google Form. Each one has to be read, matched to a service, priced and scheduled, then answered by email. Done by hand, that work is slow and repetitive, and quotes can be inconsistent. This workflow automates the whole process while keeping pricing tied to fixed business rules, so customers get a fast, accurate and consistent response.",
+    "key_features": "Google Sheets Trigger starts the workflow automatically when a new form response arrives\r\nIntake Agent reads the customer's own description and matches it to the service catalog, with no service dropdown\r\nRequests that are unclear or don't match a service are flagged, and a clarification email is sent instead of a guessed quote\r\nPricing Agent looks up prices in Google Sheets and uses a JavaScript tool for exact totals: base price + travel fee + urgency fee\r\nScheduling Agent proposes three time slots based on urgency, each labeled \"PROPOSED, NOT CONFIRMED\"\r\nCommunication Agent writes a personalized email with an itemized quote, sent through Gmail after a validation check",
+    "contribution": "Individual project. I designed and built the full workflow: the Google Form and spreadsheet, all four agents and their system prompts, the structured output schemas, the JavaScript pricing tool, the conditional checks and the Gmail integration. I used AI as a development partner for drafting JSON schemas and system prompts and for debugging, and I often had to simplify its suggestions, which tended to add nodes the workflow didn't need.",
+    "challenges": "Getting the AI agents to return data in exactly the right format. The Communication Agent sometimes wrote a correct email, but its Structured Output Parser rejected the response. I fixed it by inspecting the execution logs, reviewing the JSON schema, simplifying the output example and tightening the system prompt. I also fixed the Gmail connection, replaced hardcoded test addresses with the customer's email from the form, added email validation checks, and removed an unnecessary appointment validation step that was stopping emails from sending.",
+    "lessons_learned": "Building an AI workflow is about more than writing prompts. You also have to manage data formats, tool connections, error handling and the logic between nodes. I learned how to connect external apps, give each agent one clear job, use tools for lookups and calculations, and add conditional logic. I also learned that AI shouldn't make every decision on its own: prices follow fixed spreadsheet rules and code-based math, and appointments are clearly labeled as proposed rather than confirmed.",
+    "image": "",
+    "static_image": "img/projects/n8n-handyman.png",
+    "image_alt": "n8n workflow canvas showing the Google Sheets trigger, Intake, Pricing, Scheduling and Communication agents, and Gmail nodes",
+    "github_url": "https://github.com/syritb/n8n-handyman-agent-workflow",
+    "demo_url": "",
+    "featured": false,
+    "sort_order": 3,
+    "created_at": "2026-12-08T16:23:48.744Z",
+    "updated_at": "2026-12-09T20:05:49.691Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 3,
+  "fields": {
+    "title": "LangChain Agent Project",
+    "slug": "langchain-agent-project",
+    "summary": "A Python job search agent that turns a plain-English request like \"entry level finance roles in Dallas\" into a live job search and saves the results to Excel.",
+    "description": "I rebuilt the class's n8n Job Search Agent in Python using LangChain. The program has three parts: an intake step that uses LangChain and OpenAI to turn the request into structured search criteria, a search step that queries live listings through the Adzuna jobs API, and an export step that saves the results to Excel, with optional syncing to Google Sheets. For example, the prompt \"I am looking for entry level finance roles in Dallas\" returned an Entry Level Auto Finance Representative role at TEKsystems with a listed salary of $52,705.",
+    "category": "automation",
+    "tools_used": "Python\r\nLangChain\r\nOpenAI (gpt-4o-mini)\r\nPydantic\r\nAdzuna Jobs API\r\npandas\r\nExcel\r\nGoogle Sheets API",
+    "business_problem": "Students know what kind of job they want, but job sites make them translate that into filters, scroll through many listings, and copy the good ones into a tracker by hand. This agent lets a student describe the search in their own words, finds matching live listings automatically, and saves them in a spreadsheet that's ready to review and track.",
+    "key_features": "Accepts a plain-English job search request from the command line\r\nLangChain and OpenAI extract the title, keywords, location, experience level, remote preference and salary range into a validated Pydantic schema\r\nSearches live job listings through the Adzuna API, newest first\r\nFilters results by salary range and labels each job's experience level\r\nExports a nine-column Excel file (job, company, description, experience, salary range, application link and dates), with optional Google Sheets sync\r\nAPI keys are kept in a .env file, with clear error messages when a key is missing or a request fails",
+    "contribution": "Individual project. Starting from the n8n Job Search Agent we built in class, I rebuilt the agent in Python with LangChain: I designed the search criteria and job record schemas, wrote the prompt for the intake step, connected the Adzuna API, and built the Excel and Google Sheets export.",
+    "challenges": "Moving from n8n's visual workflow to code. In n8n, the AI Agent node handled the model, tool calls and output parsing for me. In Python I had to build each piece explicitly: a Pydantic schema so the model returns reliable structured search criteria, code to handle Adzuna's nested JSON and missing salary values, and a safe way to manage API keys in a .env file instead of in the code.",
+    "lessons_learned": "I learned how LangChain connects a prompt, a model and a structured output into a chain, and how to split a program into clear parts that each do one job. I also learned that only part of an agent needs AI: the model interprets the request, while searching, filtering and exporting are regular code, which makes the results cheaper, faster and more reliable.",
+    "image": "",
+    "static_image": "img/projects/langchain-job-agent.png",
+    "image_alt": "Terminal output of the job search agent turning \"Entry level financial analyst jobs in Dallas, Texas\" into search criteria and returning two live job listings",
+    "github_url": "https://github.com/syritb/langchain-job-search-agent",
+    "demo_url": "",
+    "featured": false,
+    "sort_order": 4,
+    "created_at": "2026-12-08T16:23:48.744Z",
+    "updated_at": "2026-12-09T20:06:03.593Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 4,
+  "fields": {
+    "title": "The $100 Million Movie Challenge",
+    "slug": "google-ai-studio-media-project",
+    "summary": "\"The 20th Name: Some Names Never Die,\" an original horror-mystery movie pitch where our team used AI to turn ourselves into the cast of three posters and a 30-second trailer.",
+    "description": "Three college students find a mysterious 100-year-old class photo that leads them on a scavenger hunt from Baylor's campus into an abandoned catacomb beneath it, where they discover the hunt is connected to the disappearance of students from the past. I played Syrit, the Skeptic, the group's practical survival instinct, alongside Alina (the Puzzle Solver) and Carlos (the Adventurer). The campaign includes a Hero poster, a World poster and a Mystery poster, plus a 30-second trailer with narration, sound effects and music, all in one consistent historic, eerie and suspenseful visual style.",
+    "category": "generative-media",
+    "tools_used": "Google AI Studio\r\nAI image generation\r\nAI image-to-video generation",
+    "business_problem": "Our team played a movie studio pitching investors for $100 million in financing for an original film. The challenge was to use AI image and video generation to create a marketing campaign convincing enough to win that investment, with our own team members as the recognizable stars of every poster and scene.",
+    "key_features": "Original movie concept with a title, premise, three characters, setting, target audience and visual style\r\nThree posters (Hero, World and Mystery), each with the title, a tagline and all three cast members\r\nTeam members transformed into consistent, recognizable characters across every poster and scene\r\n30-second trailer with dialogue or narration, sound effects, music and a cliffhanger ending\r\nTwo documented prompt-engineering revisions showing the original prompt, the problem, the revised prompt and the improved result",
+    "contribution": "This trailer was a group project including myself and two other members. In the trailer, I play Syrit, the Skeptic, and I created the prompts for poster and trailer generation. Along with that, I collaborated with my team on story development and trailer editing.",
+    "challenges": "Keeping our faces recognizable and consistent from one AI-generated image to the next. When we asked for a scene of the three of us looking at the class photo, the AI added a fourth person who also looked like Carlos. Telling it to \"make sure there are only three people in the frame\" fixed the problem. For the posters, our first prompt was too vague, so the revised prompt gave the AI the full movie background, a specific scene (the tunnel with a wall of faces and names), the props, where the title text should go, and the instruction to stay extremely accurate to our faces.",
+    "lessons_learned": "Good prompts are specific, not just long. Giving the AI context (the story, characters and mood), a clear composition, and explicit constraints like the number of people produced far better results than a short request. I also learned that the team is responsible for the vision: we had to review, reject and revise AI output rather than accept the first result.",
+    "image": "",
+    "static_image": "img/projects/ai-studio-movie.png",
+    "image_alt": "Three AI-generated movie posters for The 20th Name: Some Names Never Die, showing the team as characters on Baylor's campus and in candlelit underground tunnels",
+    "github_url": "",
+    "demo_url": "https://drive.google.com/file/d/1vGZrR1T0cvkf4XaPAQk6nMc13E5Akcll/view?usp=sharing",
+    "featured": false,
+    "sort_order": 2,
+    "created_at": "2026-12-08T16:23:48.745Z",
+    "updated_at": "2026-12-09T20:05:49.694Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 5,
+  "fields": {
+    "title": "Machine Learning Project (scikit-learn)",
+    "slug": "machine-learning-project-scikit-learn",
+    "summary": "A multiple linear regression model built with scikit-learn that predicts California home values from neighborhood data, explaining 60% of the variation on unseen test data.",
+    "description": "Using the California Housing dataset (20,640 census districts with 8 features such as median income, house age, average rooms and location), I explored the data with pandas, visualized each feature against home value, and trained a multiple linear regression model on 75% of the data. Tested on the remaining 5,160 districts, it reached an R² of 0.60. Median income had the strongest positive effect: each additional $10,000 of median income adds about $43,800 to the predicted home value.",
+    "category": "machine-learning",
+    "tools_used": "Python\r\nscikit-learn\r\npandas\r\nNumPy\r\nMatplotlib\r\nSeaborn",
+    "business_problem": "Banks, lenders, investors and real estate professionals need fast, consistent estimates of property value, but valuing homes one at a time is slow and subjective. This project shows how a machine learning model can estimate home values from neighborhood data such as income, housing characteristics and location, and how to measure how far those estimates can be trusted.",
+    "key_features": "Loads and explores 20,640 records with pandas, including summary statistics\r\nScatter plots of each of the 8 features against median home value\r\nMultiple linear regression model trained on 75% of the data and tested on the other 25%\r\nPrints each feature's coefficient and the intercept so the model can be interpreted\r\nPredicted-vs-actual chart with a perfect-prediction reference line, plus an R² score of 0.60",
+    "contribution": "Individual coursework. I loaded and explored the dataset, visualized the features, split the data into training and test sets, trained and evaluated the regression model, and added an R² score to measure its accuracy.",
+    "challenges": "Understanding what the results actually mean, not just getting the code to run. I had to interpret each coefficient in the dataset's units (income in $10,000s, home value in $100,000s) and read the predicted-vs-actual chart, including recognizing that the dataset caps home values at $500,000, which limits how well the model can predict expensive areas.",
+    "lessons_learned": "I learned the standard machine learning workflow: explore the data, split it into training and test sets, train a model, and evaluate it on data it hasn't seen. I also learned how to interpret a regression model's coefficients to explain which factors drive the prediction, and that knowing a model's limitations matters as much as its accuracy score.",
+    "image": "",
+    "static_image": "img/projects/ml-housing.png",
+    "image_alt": "Scatter plot of expected versus predicted California home values from the linear regression model, with a dashed perfect-prediction line",
+    "github_url": "https://github.com/syritb/machine_learning_scikit",
+    "demo_url": "",
+    "featured": false,
+    "sort_order": 5,
+    "created_at": "2026-12-08T16:23:48.745Z",
+    "updated_at": "2026-12-09T03:51:26.504Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 6,
+  "fields": {
+    "title": "CourtFlow – Pickleball League Scheduler (Django)",
+    "slug": "campus-skillswap-django-project",
+    "summary": "A Django web app I built for a director at the Waco Regional Tennis and Pickleball Center that automates league and tournament sign-ups, conflict-free scheduling, scoring and live leaderboards.",
+    "description": "Directors create a competition through a six-step wizard (basics, division and skill, roster, courts and weekly games, rules, review) with a live check that warns when a plan can't fit. A custom scheduling engine in pure Python builds fair schedules for fixed-partner doubles or rotating scramble formats, makes 40 seeded attempts and keeps the best one, and refuses impossible requests with options instead of producing a broken schedule. Players see their next match, court, partner and opponents, and spectators can follow a read-only live leaderboard.",
+    "category": "web-development",
+    "tools_used": "Python\r\nDjango\r\nPostgreSQL\r\nHTML / CSS / JavaScript\r\nRender\r\nGunicorn & WhiteNoise\r\nopenpyxl (Excel roster import)\r\nsegno (QR codes)",
+    "business_problem": "The center's director runs leagues and tournaments that were scheduled and managed by hand: collecting sign-ups, building fair doubles and scramble schedules across limited courts, avoiding double-booked players, and tracking scores and standings. That process is slow and error-prone, especially when players withdraw or courts close. CourtFlow lets players join with an invite code and gives the director schedules that are generated automatically, published, and kept up to date with live scores and standings.",
+    "key_features": "Players join leagues and tournaments with an invite code, link or QR code\r\nSix-step competition wizard with a live feasibility check\r\nConflict-free doubles and scramble scheduling with fair BYE rotation and no double-booked players or courts\r\nScore entry with pickleball rules (such as win by 2), with reasons required for corrections\r\nLive leaderboards (Win/Loss and Total Points) that refresh automatically, plus a read-only spectator board\r\nDirector tools: roster upload from Excel or CSV, player replacement, court closures, schedule repair, co-admins and an audit trail\r\nPrivate by default: spectators never see player emails or phone numbers",
+    "contribution": "I built CourtFlow for a real client, a director at the Waco Regional Tennis and Pickleball Center. I worked from her requirements to design the data model, scheduling and scoring rules, built the Django app with director, player and spectator views, wrote automated tests for the scheduling engine and the app, and deployed it to Render with a PostgreSQL database.",
+    "challenges": "Scheduling. A fair schedule has to fit a fixed number of courts and time slots, give every player or team the right number of games, rotate BYEs fairly, and avoid repeat partners or opponents. Some requests are mathematically impossible, so instead of producing a broken schedule, the engine checks feasibility first and explains the options. Generating good schedules quickly was also hard, so I added a time limit to the solver and kept the best of several seeded attempts.",
+    "lessons_learned": "I learned what it takes to build software for a real client: turning a client's needs into clear rules, separating business logic from the web layer so it can be tested on its own, and handling the cases that break things in practice, such as withdrawals, court closures and score corrections. I also learned how to deploy a Django app with a production database and to be honest about limitations instead of overpromising.",
+    "image": "",
+    "static_image": "img/projects/courtflow-home.png",
+    "image_alt": "CourtFlow homepage with the tagline \"Schedules that just work. More time on the court,\" an invite code box and feature highlights",
+    "github_url": "https://github.com/syritb/Django_part_II",
+    "demo_url": "https://courtflow-e7mh.onrender.com",
+    "featured": false,
+    "sort_order": 1,
+    "created_at": "2026-12-08T16:23:48.746Z",
+    "updated_at": "2026-12-09T20:05:49.695Z"
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 1,
+  "fields": {
+    "name": "Financial forecasting",
+    "group": "finance",
+    "note": "",
+    "sort_order": 1
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 2,
+  "fields": {
+    "name": "Budgeting",
+    "group": "finance",
+    "note": "",
+    "sort_order": 2
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 3,
+  "fields": {
+    "name": "Variance analysis",
+    "group": "finance",
+    "note": "",
+    "sort_order": 3
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 4,
+  "fields": {
+    "name": "Financial modeling",
+    "group": "finance",
+    "note": "",
+    "sort_order": 4
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 5,
+  "fields": {
+    "name": "Excel",
+    "group": "finance",
+    "note": "",
+    "sort_order": 5
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 6,
+  "fields": {
+    "name": "EPM / Hyperion",
+    "group": "finance",
+    "note": "",
+    "sort_order": 6
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 7,
+  "fields": {
+    "name": "Python",
+    "group": "technical",
+    "note": "",
+    "sort_order": 1
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 8,
+  "fields": {
+    "name": "SQL",
+    "group": "technical",
+    "note": "",
+    "sort_order": 2
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 9,
+  "fields": {
+    "name": "Databricks",
+    "group": "technical",
+    "note": "",
+    "sort_order": 3
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 10,
+  "fields": {
+    "name": "PowerPoint",
+    "group": "technical",
+    "note": "",
+    "sort_order": 4
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 11,
+  "fields": {
+    "name": "Chatbot development",
+    "group": "ai",
+    "note": "Course / project exposure",
+    "sort_order": 1
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 12,
+  "fields": {
+    "name": "n8n",
+    "group": "ai",
+    "note": "Course / project exposure",
+    "sort_order": 2
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 13,
+  "fields": {
+    "name": "LangChain",
+    "group": "ai",
+    "note": "Course / project exposure",
+    "sort_order": 3
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 14,
+  "fields": {
+    "name": "Google AI Studio",
+    "group": "ai",
+    "note": "Course / project exposure",
+    "sort_order": 4
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 15,
+  "fields": {
+    "name": "scikit-learn",
+    "group": "ai",
+    "note": "Course / project exposure",
+    "sort_order": 5
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 16,
+  "fields": {
+    "name": "Django",
+    "group": "ai",
+    "note": "Course / project exposure",
+    "sort_order": 6
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 17,
+  "fields": {
+    "name": "Cultural intelligence research",
+    "group": "global",
+    "note": "",
+    "sort_order": 1
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 18,
+  "fields": {
+    "name": "International operations",
+    "group": "global",
+    "note": "",
+    "sort_order": 2
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 19,
+  "fields": {
+    "name": "Cross-cultural collaboration",
+    "group": "global",
+    "note": "",
+    "sort_order": 3
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 20,
+  "fields": {
+    "name": "Microsoft Office Specialist: Excel Associate",
+    "group": "certification",
+    "note": "",
+    "sort_order": 1
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 21,
+  "fields": {
+    "name": "Global Business Certificate",
+    "group": "certification",
+    "note": "",
+    "sort_order": 2
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 22,
+  "fields": {
+    "name": "English",
+    "group": "language",
+    "note": "",
+    "sort_order": 1
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 23,
+  "fields": {
+    "name": "Spanish",
+    "group": "language",
+    "note": "Elementary",
+    "sort_order": 2
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 1,
+  "fields": {
+    "kind": "work",
+    "organization": "Sally Beauty Holdings",
+    "role": "IT Finance & Capital Intern",
+    "location": "",
+    "dates": "June – August 2026",
+    "highlights": "Analyzed AI and data platform costs\nBuilt enterprise AI cost forecasts\nPrepared executive presentations",
+    "is_international": false,
+    "sort_order": 1
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 2,
+  "fields": {
+    "kind": "work",
+    "organization": "Sally Beauty Holdings",
+    "role": "IT Finance & Capital Intern",
+    "location": "",
+    "dates": "June – August 2025",
+    "highlights": "Built Excel forecasting models covering $2M+ in technology spend\nDeveloped dashboards for technology spend\nPerformed budget-to-actual variance analysis",
+    "is_international": false,
+    "sort_order": 2
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 3,
+  "fields": {
+    "kind": "work",
+    "organization": "Morning Marvels",
+    "role": "Financial Operations Intern",
+    "location": "London, United Kingdom",
+    "dates": "January – April 2025",
+    "highlights": "Prepared monthly P&L reporting supporting over £20,000 in operational expenses\nTracked inventory and sales\nSupported go-to-market work associated with a 25% increase in early traffic in the first month",
+    "is_international": true,
+    "sort_order": 3
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 4,
+  "fields": {
+    "kind": "research",
+    "organization": "Baylor University",
+    "role": "Global Business Research Student",
+    "location": "",
+    "dates": "September 2025 – Present",
+    "highlights": "Conducted literature reviews on cultural intelligence\nAdministered cultural and emotional intelligence surveys\nWorked with COIL (Collaborative Online International Learning) partner data",
+    "is_international": false,
+    "sort_order": 1
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 5,
+  "fields": {
+    "kind": "leadership",
+    "organization": "Alpha Phi",
+    "role": "Vice President of Diversity, Equity & Inclusion",
+    "location": "",
+    "dates": "",
+    "highlights": "",
+    "is_international": false,
+    "sort_order": 1
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 6,
+  "fields": {
+    "kind": "leadership",
+    "organization": "McBride Worldwide",
+    "role": "Student Ambassador",
+    "location": "",
+    "dates": "",
+    "highlights": "",
+    "is_international": false,
+    "sort_order": 2
+  }
+}
+]

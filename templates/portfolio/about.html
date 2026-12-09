@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <p class="eyebrow">About</p>
+    <h1 class="page-title">Finance, technology and a global perspective</h1>
+  </div>
+</header>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        {% for paragraph in profile.bio %}<p class="about-bio">{{ paragraph }}</p>{% endfor %}
+      </div>
+      <div class="col-lg-5">
+        <div class="card info-card">
+          <div class="card-body">
+            <h2 class="h5 card-heading"><i class="bi bi-mortarboard" aria-hidden="true"></i> Education</h2>
+            <p class="mb-1 fw-semibold">{{ education.school }}</p>
+            <p class="mb-1">{{ education.majors }}</p>
+            <p class="mb-3 text-muted-ink small">Graduating {{ education.graduation }} · GPA {{ education.gpa }}</p>
+            <ul class="list-unstyled check-list mb-0">
+              {% for honor in education.honors %}<li>{{ honor }}</li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted" aria-labelledby="intl-heading">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <p class="eyebrow">International experience</p>
+        <h2 id="intl-heading" class="section-title">London, and learning to work across cultures</h2>
+        <p class="text-muted-ink">
+          In {{ education.study_abroad.term }} I studied at the {{ education.study_abroad.program }} in
+          {{ education.study_abroad.location }} while working in financial operations for a London business.
+          Back at Baylor, my undergraduate research focuses on cultural intelligence and cross-cultural collaboration.
+        </p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-4">
+          <div class="col-sm-6">
+            <div class="card intl-card h-100"><div class="card-body">
+              <i class="bi bi-buildings" aria-hidden="true"></i>
+              <h3 class="h6 mt-2">Study abroad</h3>
+              <p class="mb-0 small">{{ education.study_abroad.program }}, {{ education.study_abroad.term }}</p>
+            </div></div>
+          </div>
+          {% for item in international %}
+            <div class="col-sm-6">
+              <div class="card intl-card h-100"><div class="card-body">
+                <i class="bi bi-briefcase" aria-hidden="true"></i>
+                <h3 class="h6 mt-2">{{ item.role }}</h3>
+                <p class="mb-0 small">{{ item.organization }}, {{ item.location }} · {{ item.dates }}</p>
+              </div></div>
+            </div>
+          {% endfor %}
+          {% for item in research %}
+            <div class="col-12">
+              <div class="card intl-card h-100"><div class="card-body">
+                <i class="bi bi-journal-text" aria-hidden="true"></i>
+                <h3 class="h6 mt-2">Cultural intelligence research</h3>
+                <p class="mb-0 small">{{ item.role }}, {{ item.organization }} · {{ item.dates }}</p>
+              </div></div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <h2 class="section-title">Experience</h2>
+        <ol class="timeline list-unstyled">
+          {% for item in work %}{% include "portfolio/includes/experience_item.html" %}{% endfor %}
+        </ol>
+      </div>
+      <div class="col-lg-5">
+        <h2 class="section-title">Research</h2>
+        <ol class="timeline list-unstyled">
+          {% for item in research %}{% include "portfolio/includes/experience_item.html" %}{% endfor %}
+        </ol>
+        <h2 class="section-title mt-5">Leadership</h2>
+        <ol class="timeline list-unstyled">
+          {% for item in leadership %}{% include "portfolio/includes/experience_item.html" %}{% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

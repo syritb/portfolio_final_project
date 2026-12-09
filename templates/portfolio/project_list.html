@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <p class="eyebrow">Projects</p>
+    <h1 class="page-title">AI course projects</h1>
+    <p class="lead text-muted-ink col-lg-8">Each project page covers the business problem, the tools, my role, the biggest challenge and what I learned.</p>
+  </div>
+</header>
+
+<section class="section pt-0">
+  <div class="container">
+    <nav aria-label="Filter projects by category" class="mb-4">
+      <ul class="filter-pills list-unstyled d-flex flex-wrap gap-2 mb-0">
+        <li><a href="{% url 'portfolio:project_list' %}" class="filter-pill{% if not active_category %} active{% endif %}"{% if not active_category %} aria-current="true"{% endif %}>All</a></li>
+        {% for value, label in categories %}
+          <li><a href="?category={{ value }}" class="filter-pill{% if active_category == value %} active{% endif %}"{% if active_category == value %} aria-current="true"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    {% if projects %}
+      <div class="row g-4">
+        {% for project in projects %}
+          <div class="col-md-6 col-lg-4">{% include "portfolio/includes/project_card.html" %}</div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted-ink">No projects in this category yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

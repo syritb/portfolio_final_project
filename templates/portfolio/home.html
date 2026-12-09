@@ -1,0 +1,78 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-7">
+        <p class="eyebrow">{{ profile.title }}</p>
+        <h1 class="display-4 hero-heading">{{ profile.hero_heading }}</h1>
+        <p class="hero-tagline">{{ profile.tagline }}</p>
+        <p class="lead hero-intro">{{ profile.hero_intro }}</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="{% url 'portfolio:project_list' %}" class="btn btn-primary btn-lg">View Projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          <a href="{% url 'portfolio:resume' %}" class="btn btn-outline-primary btn-lg">View Resume</a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-flex justify-content-center">
+        {% if profile.photo %}
+          <img src="{% static profile.photo %}" alt="Portrait of {{ profile.name }}" class="hero-photo">
+        {% else %}
+          <div class="hero-monogram" aria-hidden="true">
+            <span>{{ profile.initials }}</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Where I focus</h2>
+    <div class="row g-4">
+      {% for area in focus_areas %}
+        <div class="col-md-4">
+          <div class="card focus-card h-100">
+            <div class="card-body">
+              <span class="focus-icon" aria-hidden="true"><i class="bi {{ area.icon }}"></i></span>
+              <h3 class="h5 mt-3">{{ area.title }}</h3>
+              <p class="mb-0 text-muted-ink">{{ area.text }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <h2 class="section-title mb-1">{% if featured_projects %}Featured projects{% else %}AI course projects{% endif %}</h2>
+        <p class="text-muted-ink mb-0">Applied AI work across chatbots, agents, generative media, machine learning and web development.</p>
+      </div>
+      <a href="{% url 'portfolio:project_list' %}" class="btn btn-link link-arrow">All projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    {% if featured_projects %}
+      <div class="row g-4">
+        {% for project in featured_projects %}
+          <div class="col-md-6 col-lg-4">{% include "portfolio/includes/project_card.html" %}</div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <ul class="project-index list-unstyled row g-3">
+        {% for project in all_projects %}
+          <li class="col-md-6 col-lg-4">
+            <a href="{{ project.get_absolute_url }}" class="project-index__link">
+              <i class="bi {{ project.category_icon }}" aria-hidden="true"></i>
+              <span>{{ project.title }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

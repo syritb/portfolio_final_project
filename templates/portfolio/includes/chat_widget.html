@@ -1,0 +1,40 @@
+{% load static %}
+<div class="chat-widget d-print-none" data-chat-url="{% url 'portfolio:chat' %}">
+  <button type="button" class="chat-launcher" aria-expanded="false" aria-controls="chat-panel">
+    <i class="bi bi-chat-dots-fill chat-launcher__open" aria-hidden="true"></i>
+    <i class="bi bi-x-lg chat-launcher__close" aria-hidden="true"></i>
+    <span class="visually-hidden">Ask a question about {{ profile.name }}</span>
+  </button>
+
+  <section id="chat-panel" class="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+    <header class="chat-panel__header">
+      <span class="brand-mark" aria-hidden="true">{{ profile.initials }}</span>
+      <div class="flex-grow-1">
+        <h2 id="chat-title" class="chat-panel__title">Ask about {{ profile.name.split.0 }}</h2>
+        <p class="chat-panel__subtitle">AI assistant · answers from this portfolio</p>
+      </div>
+      <button type="button" class="chat-panel__expand" aria-pressed="false" aria-label="Expand chat"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></button>
+      <button type="button" class="chat-panel__close" aria-label="Close chat"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </header>
+
+    <div class="chat-panel__messages" aria-live="polite" aria-relevant="additions">
+      <div class="chat-msg chat-msg--bot">Hi! I'm {{ profile.name }}'s portfolio assistant. Ask me about her background, experience, skills or projects.</div>
+    </div>
+
+    <div class="chat-panel__suggestions" aria-label="Suggested questions">
+      <button type="button" class="chat-chip">What's her background?</button>
+      <button type="button" class="chat-chip">Tell me about her AI projects</button>
+      <button type="button" class="chat-chip">What was her international experience?</button>
+      <button type="button" class="chat-chip">What roles is she looking for?</button>
+    </div>
+
+    <form class="chat-panel__form" novalidate>
+      {% csrf_token %}
+      <label for="chat-input" class="visually-hidden">Your question</label>
+      <input id="chat-input" name="message" type="text" maxlength="500" autocomplete="off" placeholder="Ask a question…" required>
+      <button type="submit" class="chat-send" aria-label="Send"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+    </form>
+    <p class="chat-panel__note">AI answers can be wrong. Please don't share personal information.</p>
+  </section>
+</div>
+<script src="{% static 'js/chat.js' %}" defer></script>
