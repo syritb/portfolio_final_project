@@ -9,7 +9,9 @@
   const panel = root.querySelector(".chat-panel");
   const closeBtn = root.querySelector(".chat-panel__close");
   const expandBtn = root.querySelector(".chat-panel__expand");
+  const newBtn = root.querySelector(".chat-panel__new");
   const messages = root.querySelector(".chat-panel__messages");
+  const greeting = messages.querySelector(".chat-msg--bot").textContent;
   const suggestions = root.querySelector(".chat-panel__suggestions");
   const form = root.querySelector(".chat-panel__form");
   const input = form.querySelector("input[name='message']");
@@ -98,7 +100,20 @@
     }
   }
 
+    // Start over: clear the conversation, its saved copy and the screen.
+  function newChat() {
+    if (busy) return;
+    history = [];
+    try { sessionStorage.removeItem(STORE); } catch (e) { /* ignore */ }
+    messages.innerHTML = "";
+    addMessage(greeting, "bot");
+    suggestions.hidden = false;
+    input.value = "";
+    input.focus();
+  }
+
   launcher.addEventListener("click", () => setOpen(panel.hidden));
+  newBtn.addEventListener("click", newChat);
   closeBtn.addEventListener("click", () => setOpen(false));
   expandBtn.addEventListener("click", () => {
     const expanded = root.classList.toggle("is-expanded");
