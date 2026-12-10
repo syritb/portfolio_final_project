@@ -14,3 +14,9 @@ if [ -f portfolio/fixtures/content.json ]; then
 else
   python manage.py seed_portfolio
 fi
+
+# Admin login on the live site (optional): set DJANGO_SUPERUSER_USERNAME,
+# DJANGO_SUPERUSER_PASSWORD and DJANGO_SUPERUSER_EMAIL in Render's Environment tab.
+if [ -n "$DJANGO_SUPERUSER_USERNAME" ]; then
+  python manage.py createsuperuser --noinput || true
+fi
