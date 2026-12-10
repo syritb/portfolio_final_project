@@ -1,32 +1,6 @@
 [
 {
   "model": "portfolio.project",
-  "pk": 1,
-  "fields": {
-    "title": "Chatbot Project",
-    "slug": "chatbot-project",
-    "summary": "An AI assistant built in Chatbase that answers questions about Alpha Phi and Baylor recruitment using only approved, official sources.",
-    "description": "Users can ask about Alpha Phi's values, history, philanthropy, sisterhood, leadership opportunities, and Baylor recruitment dates. The assistant's answers are based on the Alpha Phi Constitution and Bylaws, the Baylor Alpha Phi website, Alpha Phi's heart health philanthropy website, and the Baylor Panhellenic recruitment rules.",
-    "category": "conversational-ai",
-    "tools_used": "Chatbase\r\nSystem prompt design\r\nCustom knowledge sources",
-    "business_problem": "Prospective members, current students, and parents often have questions about Alpha Phi and Baylor recruitment, but the answers are spread across the chapter website, national Alpha Phi resources, and Panhellenic rules. Some details, like recruitment dates, change every year. Wrong or outdated answers can confuse people or create unfair expectations about recruitment. This assistant gives quick, reliable answers from approved sources and sends people to an official Baylor or Alpha Phi resource when it isn't sure.",
-    "key_features": "Answers questions on Alpha Phi's values, history, philanthropy, sisterhood and leadership\r\nStates the year with every recruitment date and warns when information may be outdated\r\nUses only approved sources and redirects to Baylor Panhellenic, Student Activities or chapter social media when unsure\r\nEight guardrails: stays on topic, protects confidential chapter information, never promises bids, never ranks other sororities, prioritizes safety and resists attempts to override its instructions",
-    "contribution": "Individual project. I defined the use case and audience, selected the approved sources, and wrote the assistant's role, tone, style rules and guardrails in Chatbase, then published it as a shareable chatbot.",
-    "challenges": "Making the assistant helpful without letting it guess. Recruitment dates and rules change every year, and a chatbot that confidently gives an old date, promises a bid or shares private chapter information could cause real harm. I handled this with explicit rules: always state the year, warn when information may be outdated, never promise bids, and point users to an official Baylor or Alpha Phi resource whenever an answer is missing or uncertain.",
-    "lessons_learned": "A chatbot is only as reliable as its sources and instructions. I learned how to write a clear system prompt with a defined role, tone and style, how to set guardrails that keep an AI on topic and protect sensitive information, and how to plan for the moment the AI doesn't know the answer so it redirects instead of making something up.",
-    "image": "",
-    "static_image": "img/projects/chatbot.png",
-    "image_alt": "Welcome screen of the Baylor Alpha Phi Guide chatbot, with suggested questions about core values and philanthropy",
-    "github_url": "",
-    "demo_url": "https://www.chatbase.co/rI-rUSksE8UYTrMOUfR7K/help",
-    "featured": false,
-    "sort_order": 6,
-    "created_at": "2026-12-08T16:23:48.743Z",
-    "updated_at": "2026-12-09T20:05:56.967Z"
-  }
-},
-{
-  "model": "portfolio.project",
   "pk": 2,
   "fields": {
     "title": "n8n Agent Workflow Project",
@@ -109,24 +83,24 @@
   "fields": {
     "title": "Machine Learning Project (scikit-learn)",
     "slug": "machine-learning-project-scikit-learn",
-    "summary": "A multiple linear regression model built with scikit-learn that predicts California home values from neighborhood data, explaining 60% of the variation on unseen test data.",
-    "description": "Using the California Housing dataset (20,640 census districts with 8 features such as median income, house age, average rooms and location), I explored the data with pandas, visualized each feature against home value, and trained a multiple linear regression model on 75% of the data. Tested on the remaining 5,160 districts, it reached an R² of 0.60. Median income had the strongest positive effect: each additional $10,000 of median income adds about $43,800 to the predicted home value.",
+    "summary": "A k-nearest neighbors classifier built with scikit-learn that recognizes handwritten digits with 97.78% accuracy on images it has never seen.",
+    "description": "Using scikit-learn's Digits dataset of 1,797 handwritten digits stored as 8x8 pixel images, I trained a k-nearest neighbors classifier on 75% of the images and tested it on the remaining 450. The model classifies each new digit by finding the five most similar training images and taking a majority vote. It reached 97.78% accuracy, getting 440 of 450 test digits right. A confusion matrix showed that half of the 10 mistakes were 8s confused with 1, 2, 3 or 9, digits that share strokes with an 8 at such low resolution.",
     "category": "machine-learning",
-    "tools_used": "Python\r\nscikit-learn\r\npandas\r\nNumPy\r\nMatplotlib\r\nSeaborn",
-    "business_problem": "Banks, lenders, investors and real estate professionals need fast, consistent estimates of property value, but valuing homes one at a time is slow and subjective. This project shows how a machine learning model can estimate home values from neighborhood data such as income, housing characteristics and location, and how to measure how far those estimates can be trusted.",
-    "key_features": "Loads and explores 20,640 records with pandas, including summary statistics\r\nScatter plots of each of the 8 features against median home value\r\nMultiple linear regression model trained on 75% of the data and tested on the other 25%\r\nPrints each feature's coefficient and the intercept so the model can be interpreted\r\nPredicted-vs-actual chart with a perfect-prediction reference line, plus an R² score of 0.60",
-    "contribution": "Individual coursework. I loaded and explored the dataset, visualized the features, split the data into training and test sets, trained and evaluated the regression model, and added an R² score to measure its accuracy.",
-    "challenges": "Understanding what the results actually mean, not just getting the code to run. I had to interpret each coefficient in the dataset's units (income in $10,000s, home value in $100,000s) and read the predicted-vs-actual chart, including recognizing that the dataset caps home values at $500,000, which limits how well the model can predict expensive areas.",
-    "lessons_learned": "I learned the standard machine learning workflow: explore the data, split it into training and test sets, train a model, and evaluate it on data it hasn't seen. I also learned how to interpret a regression model's coefficients to explain which factors drive the prediction, and that knowing a model's limitations matters as much as its accuracy score.",
+    "tools_used": "Python\r\nscikit-learn\r\npandas\r\nMatplotlib\r\nSeaborn",
+    "business_problem": "Many business processes still depend on people reading handwritten numbers, such as amounts on checks, ZIP codes on mail, and figures on paper forms. That work is slow and error-prone. This project shows how a machine learning model can read handwritten digits automatically, and how to test it honestly on data it hasn't seen before trusting it.",
+    "key_features": "Displays a grid of sample handwritten digits with their labels\r\nSplits the data into training (75%) and test (25%) sets\r\nk-nearest neighbors classifier that reaches 97.78% accuracy on unseen digits\r\nCompares predicted and expected digits and lists every wrong prediction\r\nConfusion matrix heatmap showing exactly which digits the model confuses",
+    "contribution": "Individual coursework. I loaded and explored the dataset, visualized sample digits, split the data into training and test sets, trained and evaluated the k-nearest neighbors model, and analyzed its errors with a confusion matrix.",
+    "challenges": "Understanding what the results actually mean, not just getting the code to run. A 97.78% accuracy score doesn't show where a model fails, so I listed every wrong prediction and built a confusion matrix to see which digits were being confused. Most errors involved the digit 8, which makes sense because it shares strokes with several other digits at 8x8 resolution.",
+    "lessons_learned": "I learned the standard machine learning workflow: explore the data, split it into training and test sets, train a model, and evaluate it on data it hasn't seen. I also learned how k-nearest neighbors classifies by similarity, and that analyzing a model's mistakes matters as much as its overall accuracy score.",
     "image": "",
-    "static_image": "img/projects/ml-housing.png",
-    "image_alt": "Scatter plot of expected versus predicted California home values from the linear regression model, with a dashed perfect-prediction line",
+    "static_image": "img/projects/ml-digits.png",
+    "image_alt": "Grid of sample handwritten digits beside a confusion matrix for a k-nearest neighbors classifier with 97.78% accuracy",
     "github_url": "https://github.com/syritb/machine_learning_scikit",
     "demo_url": "",
     "featured": false,
     "sort_order": 5,
     "created_at": "2026-12-08T16:23:48.745Z",
-    "updated_at": "2026-12-09T03:51:26.504Z"
+    "updated_at": "2026-12-10T16:24:27.985Z"
   }
 },
 {
