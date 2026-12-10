@@ -130,6 +130,32 @@
   }
 },
 {
+  "model": "portfolio.project",
+  "pk": 7,
+  "fields": {
+    "title": "Chatbot Project - Portfolio AI Assistant",
+    "slug": "chatbot-project",
+    "summary": "An AI chat assistant built into this portfolio that answers visitors' questions about my background, experience, skills and projects, using Google's Gemini model and only this site's own content.",
+    "description": "The assistant appears as a green chat bubble on every page of the site. When a visitor asks a question, the Django back end builds the assistant's knowledge from the site's live database (my bio, education, experience, skills and every project) plus a knowledge file of extra details from my resume, then sends the question to Google's Gemini API with strict instructions. Because it reads the database on every question, the assistant knows about any project update the moment it's published. You can try it right now using the bubble in the bottom-right corner.",
+    "category": "conversational-ai",
+    "tools_used": "Python\r\nDjango\r\nGoogle Gemini API\r\nJavaScript\r\nHTML / CSS\r\nRender",
+    "business_problem": "Recruiters and interviewers often have specific questions, such as \"What did she do at Sally Beauty?\" or \"Has she worked with Python?\", and they don't always have time to read every page of a portfolio. A chat assistant lets them ask directly and get a short, accurate answer in seconds. The challenge is making sure an AI only says true things about a real person, never inventing experience or sharing private details.",
+    "key_features": "Chat bubble on every page, with suggested questions and an expand button for a larger view\r\nAnswers come only from the site's live database and a knowledge file, so it's always up to date\r\nGuardrails: no invented facts, stays on topic, refuses to share private details, and ignores attempts to change its rules\r\nRemembers the conversation for follow-up questions during a visit\r\nAPI key kept on the server, never sent to the browser, with CSRF protection on every request\r\nRate limits per visitor and per day to stay within the free Gemini tier\r\n12 automated tests covering answers, input checks, rate limits, privacy and security",
+    "contribution": "Individual project. I defined what the assistant should know and how it should behave, wrote its knowledge base from my resume and experience, and set the guardrails for accuracy and privacy. I built and integrated it into my Django portfolio with the help of an AI coding assistant, then tested it, connected it to the Gemini API, and deployed it on Render.",
+    "challenges": "My first plan was to use Chatbase, the no-code tool I'd used for an earlier chatbot. But Chatbase had changed its pricing, and its free plan no longer allowed creating a new agent. Instead of paying, I switched to integrating Google's Gemini API directly into my Django site. This gave me more control: the assistant reads my live site data, follows my own guardrails, and has rate limits that keep it within Gemini's free tier.",
+    "lessons_learned": "I learned the difference between using a no-code chatbot platform and building the integration myself: connecting to an AI model's API, keeping the API key secure on the server, and grounding the model's answers in real data so it doesn't make things up. I also learned that a reliable AI feature needs guardrails, rate limits and tests, not just a good prompt.",
+    "image": "",
+    "static_image": "img/projects/chatbot-assistant.png",
+    "image_alt": "The portfolio AI assistant chat panel answering a question about Syrit's AI projects",
+    "github_url": "https://github.com/syritb/portfolio_final_project",
+    "demo_url": "https://syrit-bansi-portfolio.onrender.com",
+    "featured": false,
+    "sort_order": 0,
+    "created_at": "2026-12-10T19:29:23.914Z",
+    "updated_at": "2026-12-10T19:31:14.706Z"
+  }
+},
+{
   "model": "portfolio.skill",
   "pk": 1,
   "fields": {
